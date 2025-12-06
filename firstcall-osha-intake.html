@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FirstCall Telehealth - Officer/Firefighter Injury Report</title>
+    <style>
+        :root {
+            --color-primary: #1980a8;
+            --color-primary-hover: #1674a0;
+            --color-success: #208a5e;
+            --color-warning: #a84d2f;
+            --color-error: #c0152f;
+            --color-bg: #fcfcf9;
+            --color-surface: #ffffff;
+            --color-border: #e0e0e0;
+            --color-text: #1f2121;
+            --color-text-secondary: #626c7c;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --space-16: 16px;
+            --space-8: 8px;
+            --radius-base: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-surface);
+            border-radius: var(--radius-base);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 5px 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin: 0 0 20px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-row.three-col {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--color-text);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--color-error);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: var(--font-family);
+            font-size: 14px;
+            background-color: white;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(25, 128, 168, 0.1);
+        }
+
+        .checkbox-group,
+        .radio-group {
+            margin-bottom: 15px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .conditional-section {
+            display: none;
+            padding: 15px;
+            background-color: rgba(25, 128, 168, 0.05);
+            border-left: 4px solid var(--color-primary);
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .conditional-section.active {
+            display: block;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: flex-end;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e8e8e8;
+        }
+
+        .success-message {
+            display: none;
+            background-color: rgba(32, 138, 94, 0.1);
+            border: 1px solid var(--color-success);
+            color: var(--color-success);
+            padding: 15px;
+            border-radius: var(--radius-base);
+            margin-bottom: 20px;
+        }
+
+        .error-message {
+            display: none;
+            background-color: rgba(192, 21, 47, 0.1);
+            border: 1px solid var(--color-error);
+            color: var(--color-error);
+            padding: 15px;
+            border-radius: var(--radius-base);
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background-color: rgba(25, 128, 168, 0.05);
+            border-left: 4px solid var(--color-primary);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: var(--color-text);
+        }
+
+        .signature-box {
+            border: 2px dashed var(--color-border);
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #fafafa;
+            margin-top: 10px;
+        }
+
+        .signature-line {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--color-text);
+            font-size: 12px;
+        }
+
+        .field-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background-color: #fafafa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row,
+            .form-row.three-col {
+                grid-template-columns: 1fr;
+            }
+
+            .field-group {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FirstCall Telehealth</h1>
+            <p>Officer/Firefighter Work-Related Injury Report</p>
+            <p style="font-size: 12px; margin-top: 10px;">OSHA Compliant - Law Enforcement & Fire Department</p>
+        </div>
+
+        <div class="form-content">
+            <div class="success-message" id="successMsg">
+                ✓ Report submitted successfully. Your information has been recorded.
+            </div>
+            <div class="error-message" id="errorMsg">
+                ✗ Please complete all required fields marked with an asterisk (*).
+            </div>
+
+            <form id="injuryForm" onsubmit="handleSubmit(event)">
+
+                <!-- SECTION 1: INCIDENT BASICS -->
+                <div class="section">
+                    <h2 class="section-title">1. Incident Information</h2>
+
+                    <div class="info-box">
+                        Please provide accurate details about the work-related incident. This information helps us evaluate your injury and ensure proper care.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incidentType" class="required">Incident Type</label>
+                        <select id="incidentType" name="incidentType" required onchange="updateConditionalSections()">
+                            <option value="">-- Select Incident Type --</option>
+                            <option value="injury">Injury</option>
+                            <option value="illness">Illness</option>
+                            <option value="exposure">Exposure (Bloodborne/Chemical/Biological)</option>
+                            <option value="psychological">Psychological/Critical Incident</option>
+                            <option value="nearmiss">Near Miss</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incidentDate" class="required">Date of Incident</label>
+                            <input type="date" id="incidentDate" name="incidentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="incidentTime" class="required">Time of Incident</label>
+                            <input type="time" id="incidentTime" name="incidentTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="incidentLocation" class="required">Incident Location</label>
+                        <select id="incidentLocation" name="incidentLocation" required>
+                            <option value="">-- Select Location --</option>
+                            <option value="on-premises">On Agency Premises</option>
+                            <option value="call-scene">Off-Site Call/Emergency Scene</option>
+                            <option value="training">Training Site</option>
+                            <option value="vehicle">Vehicle-Related</option>
+                            <option value="other-location">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="incidentAddress">Address (if off-site)</label>
+                            <input type="text" id="incidentAddress" name="incidentAddress" placeholder="Street address or GPS coordinates">
+                        </div>
+                        <div class="form-group">
+                            <label for="incidentNumber">Incident/CAD Number</label>
+                            <input type="text" id="incidentNumber" name="incidentNumber" placeholder="e.g., 2025-12345">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: EMPLOYEE INFORMATION -->
+                <div class="section">
+                    <h2 class="section-title">2. Your Information</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="employeeId" class="required">Employee ID</label>
+                            <input type="text" id="employeeId" name="employeeId" required placeholder="Officer/Firefighter ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="fullName" class="required">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Last, First, Middle Initial">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="agency" class="required">Agency</label>
+                            <select id="agency" name="agency" required onchange="updateRoleOptions()">
+                                <option value="">-- Select Agency --</option>
+                                <option value="pd">Police Department</option>
+                                <option value="fd">Fire Department</option>
+                                <option value="ems">EMS/Ambulance</option>
+                                <option value="other">Other First Responder</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="role" class="required">Role/Rank</label>
+                            <select id="role" name="role" required>
+                                <option value="">-- Select Role --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="division" class="required">Division/Station/Unit</label>
+                            <input type="text" id="division" name="division" required placeholder="Patrol, SWAT, Engine Co. 5, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="shift" class="required">Shift at Time of Incident</label>
+                            <select id="shift" name="shift" required>
+                                <option value="">-- Select Shift --</option>
+                                <option value="day">Day Shift</option>
+                                <option value="swing">Swing/Afternoon Shift</option>
+                                <option value="night">Night/Graveyard Shift</option>
+                                <option value="24hour">24-Hour Shift</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" class="required">Phone Number (for follow-up)</label>
+                            <input type="text" id="phone" name="phone" required placeholder="(555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="supervisorName" class="required">Supervisor Name</label>
+                            <input type="text" id="supervisorName" name="supervisorName" required placeholder="Lieutenant/Captain/Battalion Chief">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: WHAT HAPPENED -->
+                <div class="section">
+                    <h2 class="section-title">3. Description of Incident</h2>
+
+                    <div class="form-group">
+                        <label for="narrative" class="required">Describe What Happened</label>
+                        <p style="font-size: 12px; color: var(--color-text-secondary); margin: 5px 0 10px 0;">Please describe what you were doing, what happened, and which body parts were affected.</p>
+                        <textarea id="narrative" name="narrative" required placeholder="Detailed narrative of the incident..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="required">Activity at Time of Incident (select all that apply)</label>
+                        <div class="checkbox-group" id="activityGroup">
+                            <!-- Populated by JavaScript based on agency type -->
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventType" class="required">Event/Exposure Type</label>
+                        <select id="eventType" name="eventType" required onchange="updateConditionalSections()">
+                            <option value="">-- Select Event Type --</option>
+                            <option value="assault">Assault/Violence by Person</option>
+                            <option value="vehicle">Motor Vehicle Incident</option>
+                            <option value="fall">Fall/Slip/Trip</option>
+                            <option value="struck">Struck By/Against (door, equipment, debris)</option>
+                            <option value="overexertion">Overexertion/Repetitive Motion</option>
+                            <option value="fire">Fire/Heat/Smoke Exposure</option>
+                            <option value="chemical">Chemical Exposure</option>
+                            <option value="biological">Biological/Bloodborne Pathogen Exposure</option>
+                            <option value="psychological">Psychological Trauma/Critical Incident Stress</option>
+                            <option value="other-event">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: INJURY/ILLNESS DETAILS -->
+                <div class="section" id="injuryDetailsSection" style="display: none;">
+                    <h2 class="section-title">4. Injury/Illness Details</h2>
+
+                    <div class="form-group">
+                        <label class="required">Body Part(s) Affected (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyHead" name="bodyPart" value="head">
+                                <label for="bodyHead">Head</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyFace" name="bodyPart" value="face">
+                                <label for="bodyFace">Face</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyEye" name="bodyPart" value="eye">
+                                <label for="bodyEye">Eye</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyEar" name="bodyPart" value="ear">
+                                <label for="bodyEar">Ear</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyNeck" name="bodyPart" value="neck">
+                                <label for="bodyNeck">Neck</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyShoulder" name="bodyPart" value="shoulder">
+                                <label for="bodyShoulder">Shoulder</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyArm" name="bodyPart" value="arm">
+                                <label for="bodyArm">Arm</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyHand" name="bodyPart" value="hand">
+                                <label for="bodyHand">Hand</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyTorso" name="bodyPart" value="torso">
+                                <label for="bodyTorso">Torso/Chest</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyBack" name="bodyPart" value="back">
+                                <label for="bodyBack">Back</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyHip" name="bodyPart" value="hip">
+                                <label for="bodyHip">Hip</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyLeg" name="bodyPart" value="leg">
+                                <label for="bodyLeg">Leg</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyKnee" name="bodyPart" value="knee">
+                                <label for="bodyKnee">Knee</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyAnkle" name="bodyPart" value="ankle">
+                                <label for="bodyAnkle">Ankle</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyFoot" name="bodyPart" value="foot">
+                                <label for="bodyFoot">Foot</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="bodyMultiple" name="bodyPart" value="multiple">
+                                <label for="bodyMultiple">Multiple Areas</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="injuryNature" class="required">Nature of Injury/Illness</label>
+                        <select id="injuryNature" name="injuryNature" required>
+                            <option value="">-- Select Nature --</option>
+                            <option value="strain-sprain">Strain/Sprain</option>
+                            <option value="fracture">Fracture</option>
+                            <option value="contusion">Contusion/Bruising</option>
+                            <option value="laceration">Laceration/Cut</option>
+                            <option value="burn">Burn</option>
+                            <option value="inhalation">Inhalation Injury</option>
+                            <option value="heat-stress">Heat Stress/Heat Stroke</option>
+                            <option value="cold-exposure">Cold Exposure/Hypothermia</option>
+                            <option value="allergic">Allergic Reaction</option>
+                            <option value="infection">Infection</option>
+                            <option value="PTSD">PTSD/Acute Stress Reaction</option>
+                            <option value="other-nature">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="injurySeverity" class="required">Severity/Care Level</label>
+                        <select id="injurySeverity" name="injurySeverity" required onchange="updateConditionalSections()">
+                            <option value="">-- Select Severity --</option>
+                            <option value="self-treat">Self-Treated / First Aid Only</option>
+                            <option value="telehealth">Telehealth Evaluation (e.g., FirstCall)</option>
+                            <option value="clinic">In-Person Clinic/Occupational Health Evaluation</option>
+                            <option value="urgent">Urgent Care Center</option>
+                            <option value="ed">Emergency Department</option>
+                            <option value="hospital">Hospital Admission (Inpatient)</option>
+                            <option value="fatality">Fatality</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ppeUsed" class="required">Was Appropriate PPE Used at Time of Incident?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="ppeYes" name="ppeUsed" value="yes" required>
+                                <label for="ppeYes">Yes, appropriate PPE was worn</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="ppeNo" name="ppeUsed" value="no">
+                                <label for="ppeNo">No, PPE was not available or not worn</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="ppeNA" name="ppeUsed" value="na">
+                                <label for="ppeNA">Not applicable</label>
+                            </div>
+                        </div>
+                        <input type="text" id="ppeNotes" name="ppeNotes" placeholder="Describe PPE worn (helmet, turnout gear, ballistic vest, gloves, etc.)" style="margin-top: 10px;">
+                    </div>
+                </div>
+
+                <!-- CONDITIONAL: EXPOSURE SECTION -->
+                <div class="conditional-section" id="exposureSection">
+                    <h3 style="margin-top: 0; color: var(--color-warning);">⚠ Exposure Incident Details</h3>
+
+                    <div class="form-group">
+                        <label for="exposureType" class="required">Type of Exposure</label>
+                        <select id="exposureType" name="exposureType">
+                            <option value="">-- Select Exposure Type --</option>
+                            <option value="bloodborne">Bloodborne Pathogen (needle stick, cut with contaminated object)</option>
+                            <option value="bloodsplash">Blood or Body Fluid Splash</option>
+                            <option value="chemical">Chemical (pepper spray, tear gas, caustic agent)</option>
+                            <option value="biological">Biological (suspect coughing, biohazard material)</option>
+                            <option value="radiological">Radiological</option>
+                            <option value="other-exposure">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sourceKnown">Is the source individual/material known?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="sourceYes" name="sourceKnown" value="yes">
+                                <label for="sourceYes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="sourceNo" name="sourceKnown" value="no">
+                                <label for="sourceNo">No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sourceDetails">Source Details (if known)</label>
+                        <input type="text" id="sourceDetails" name="sourceDetails" placeholder="Describe source of exposure, suspect info, etc.">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="decontamination" class="required">Was Decontamination Performed?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="decontYes" name="decontamination" value="yes" required>
+                                <label for="decontYes">Yes</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="decontNo" name="decontamination" value="no">
+                                <label for="decontNo">No</label>
+                            </div>
+                        </div>
+                        <input type="text" id="decontDetails" name="decontDetails" placeholder="Describe decontamination method" style="margin-top: 10px;">
+                    </div>
+                </div>
+
+                <!-- CONDITIONAL: PSYCHOLOGICAL SECTION -->
+                <div class="conditional-section" id="psychologicalSection">
+                    <h3 style="margin-top: 0; color: var(--color-warning);">⚠ Critical Incident/Psychological Injury Details</h3>
+
+                    <div class="form-group">
+                        <label for="incidentType_psy" class="required">Type of Critical Incident</label>
+                        <select id="incidentType_psy" name="incidentType_psy">
+                            <option value="">-- Select Incident Type --</option>
+                            <option value="ois">Officer-Involved Shooting (OIS)</option>
+                            <option value="officer-death">Officer/Firefighter Death</option>
+                            <option value="child-fatality">Child Fatality</option>
+                            <option value="mass-casualty">Mass Casualty Incident</option>
+                            <option value="prolonged-op">Prolonged/Difficult Operation</option>
+                            <option value="high-stress">High-Stress Call</option>
+                            <option value="assault-injury">Assault with Serious Injury</option>
+                            <option value="other-psy">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eapReferral">Has Employee Assistance Program (EAP) been offered?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="eapYes" name="eapReferral" value="yes">
+                                <label for="eapYes">Yes - Employee accepted</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="eapDeclined" name="eapReferral" value="declined">
+                                <label for="eapDeclined">Yes - Employee declined</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="eapNo" name="eapReferral" value="no">
+                                <label for="eapNo">Not yet offered</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="peerSupport">Peer Support Resources Contacted?</label>
+                        <input type="text" id="peerSupport" name="peerSupport" placeholder="Name/contact of peer support officer or team">
+                    </div>
+                </div>
+
+                <!-- SECTION 5: MEDICAL CARE AND DUTY STATUS -->
+                <div class="section">
+                    <h2 class="section-title">5. Medical Care & Duty Status</h2>
+
+                    <div class="form-group">
+                        <label for="medicalCarePathway" class="required">Initial Care Pathway</label>
+                        <select id="medicalCarePathway" name="medicalCarePathway" required onchange="updateConditionalSections()">
+                            <option value="">-- Select Care Pathway --</option>
+                            <option value="no-care">No Care Taken</option>
+                            <option value="onscene">On-Scene First Aid</option>
+                            <option value="telehealth">Telehealth Consult (FirstCall)</option>
+                            <option value="clinic">On-Site Clinic/Occupational Health</option>
+                            <option value="ed">Emergency Department/Hospital</option>
+                            <option value="other-care">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="conditional-section" id="firstcallSection">
+                        <label for="firstcallProvider" class="required">FirstCall Provider Contact Info</label>
+                        <input type="text" id="firstcallProvider" name="firstcallProvider" placeholder="Provider name, phone, time of consultation">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="providerDisposition" class="required">Provider Recommendation/Disposition</label>
+                        <select id="providerDisposition" name="providerDisposition" required onchange="updateConditionalSections()">
+                            <option value="">-- Select Disposition --</option>
+                            <option value="full-duty">Returned to Full Duty (cleared to work)</option>
+                            <option value="restricted-duty">Restricted/Modified Duty (light duty)</option>
+                            <option value="leave">Removed from Duty (days away from work)</option>
+                            <option value="specialty-referral">Referred for Follow-Up Specialty Care</option>
+                            <option value="mental-health">Referred for Mental Health Evaluation</option>
+                            <option value="pending">Pending Provider Evaluation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="daysAway">Number of Calendar Days Away from Work (if applicable)</label>
+                            <input type="number" id="daysAway" name="daysAway" min="0" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="daysRestricted">Number of Calendar Days on Restricted/Modified Duty</label>
+                            <input type="number" id="daysRestricted" name="daysRestricted" min="0" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="returnToWork">Estimated or Actual Date of Return to Full Duty</label>
+                        <input type="date" id="returnToWork" name="returnToWork">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="providerNotes">Provider Clinical Notes/Recommendations (summary)</label>
+                        <textarea id="providerNotes" name="providerNotes" placeholder="Summarize provider's assessment, restrictions, and follow-up plan..."></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 6: OSHA RECORDABILITY (Supervisor/HR View) -->
+                <div class="section">
+                    <h2 class="section-title">6. OSHA Recordability Assessment (Supervisor/HR Only)</h2>
+
+                    <div class="info-box">
+                        This section should be completed by your supervisor or occupational health coordinator to determine if this incident is recordable under OSHA 1904.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="oshaRecordable" class="required">Is This Case OSHA Recordable?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="recordableYes" name="oshaRecordable" value="yes" required onchange="updateConditionalSections()">
+                                <label for="recordableYes">Yes - OSHA Recordable</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="recordableNo" name="oshaRecordable" value="no">
+                                <label for="recordableNo">No - Not Recordable (first aid only)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="recordableUnclear" name="oshaRecordable" value="unclear">
+                                <label for="recordableUnclear">Unclear - Needs Further Review</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="conditional-section" id="recordableClassSection">
+                        <label for="oshaClassification" class="required">If Recordable, Select Classification</label>
+                        <select id="oshaClassification" name="oshaClassification">
+                            <option value="">-- Select Classification --</option>
+                            <option value="death">Death</option>
+                            <option value="days-away">Days Away from Work</option>
+                            <option value="restricted-transfer">Restricted Work or Transfer</option>
+                            <option value="other-recordable">Other Recordable Case</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="privacyCase">Is This a Privacy Case?</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="privacyYes" name="privacyCase" value="yes">
+                                <label for="privacyYes">Yes - Record without employee name</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="privacyNo" name="privacyCase" value="no">
+                                <label for="privacyNo">No - Record with employee name</label>
+                            </div>
+                        </div>
+                        <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 8px;">Privacy cases include intimate body parts, sexual assault, mental illness, bloodborne pathogen, or employee request.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="caseNumber">OSHA 300 Log Case Number</label>
+                            <input type="text" id="caseNumber" name="caseNumber" placeholder="e.g., 001">
+                        </div>
+                        <div class="form-group">
+                            <label for="wcompClaimNumber">Workers' Comp Claim Number (if filed)</label>
+                            <input type="text" id="wcompClaimNumber" name="wcompClaimNumber" placeholder="Claim #">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 7: SIGN-OFFS -->
+                <div class="section">
+                    <h2 class="section-title">7. Acknowledgments & Sign-Off</h2>
+
+                    <div class="form-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="acknowledgment" name="acknowledgment" required>
+                            <label for="acknowledgment">I certify that the information provided above is accurate to the best of my knowledge.</label>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <div>
+                            <label for="empSignatureDate">Employee Signature Date</label>
+                            <input type="date" id="empSignatureDate" name="empSignatureDate" required>
+                        </div>
+                        <div>
+                            <label for="empSignatureTime">Time</label>
+                            <input type="time" id="empSignatureTime" name="empSignatureTime" required>
+                        </div>
+                    </div>
+
+                    <div class="signature-box">
+                        <p style="margin: 0 0 10px 0; font-weight: 500;">Employee Signature</p>
+                        <div class="signature-line">Name (Please Print)</div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 2px solid var(--color-border);">
+
+                    <div class="form-group">
+                        <label for="supervisorSignatureDate">Supervisor Review & Approval</label>
+                    </div>
+
+                    <div class="field-group">
+                        <div>
+                            <label for="supSignatureDate">Supervisor Signature Date</label>
+                            <input type="date" id="supSignatureDate" name="supSignatureDate">
+                        </div>
+                        <div>
+                            <label for="supSignatureTime">Time</label>
+                            <input type="time" id="supSignatureTime" name="supSignatureTime">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="supervisorComments">Supervisor Comments/Notes</label>
+                        <textarea id="supervisorComments" name="supervisorComments" placeholder="Additional information, follow-up actions, etc."></textarea>
+                    </div>
+
+                    <div class="signature-box">
+                        <p style="margin: 0 0 10px 0; font-weight: 500;">Supervisor Signature</p>
+                        <div class="signature-line">Name/Title (Please Print)</div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 2px solid var(--color-border);">
+
+                    <div class="form-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="notifyFirstcall" name="notifyFirstcall">
+                            <span style="font-size: 12px;">☐ Notify FirstCall Telehealth of this incident</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="notifyOSHA" name="notifyOSHA">
+                            <span style="font-size: 12px;">☐ Report to OSHA if applicable (severe injury/hospitalization)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SECTION 8: SUBMISSION -->
+                <div class="section" style="border-bottom: none;">
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="resetForm()">Clear Form</button>
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const rolesByAgency = {
+            pd: ['Officer/Patrol', 'Detective/CID', 'SWAT', 'K-9 Handler', 'Traffic/DUI Unit', 'Mounted Unit', 'Administrative', 'Dispatch', 'Evidence Technician'],
+            fd: ['Firefighter/Structural', 'Paramedic/EMS', 'Driver/Engineer', 'Captain', 'Battalion Chief', 'Wildland/Brush', 'Hazmat Specialist', 'Administrative'],
+            ems: ['Paramedic', 'EMT-Basic', 'EMT-Intermediate', 'Dispatcher', 'Administrative'],
+            other: ['Other Responder', 'Civilian Support']
+        };
+
+        const activitiesPD = [
+            'Traffic Stop', 'Vehicle Pursuit', 'Foot Pursuit', 'Use-of-Force Event', 
+            'Arrest/Search', 'Cell Extraction', 'Crowd Control', 'Training', 'Station Duties', 'Report Writing'
+        ];
+
+        const activitiesFD = [
+            'Structure Fire Attack', 'Wildland Fire Line', 'Overhaul/Salvage', 'Ladder Operations', 
+            'Roof Operations', 'Hazmat Response', 'Medical Call', 'Training', 'Station Duties'
+        ];
+
+        function updateRoleOptions() {
+            const agency = document.getElementById('agency').value;
+            const roleSelect = document.getElementById('role');
+            const roles = rolesByAgency[agency] || [];
+            
+            roleSelect.innerHTML = '<option value="">-- Select Role --</option>';
+            roles.forEach(role => {
+                const option = document.createElement('option');
+                option.value = role;
+                option.textContent = role;
+                roleSelect.appendChild(option);
+            });
+
+            // Update activities based on agency
+            const activityGroup = document.getElementById('activityGroup');
+            const activities = agency === 'pd' ? activitiesPD : activitiesFD;
+            
+            activityGroup.innerHTML = '';
+            activities.forEach(activity => {
+                const div = document.createElement('div');
+                div.className = 'checkbox-item';
+                div.innerHTML = `
+                    <input type="checkbox" id="activity_${activity.replace(/\s+/g, '_')}" name="activity" value="${activity}">
+                    <label for="activity_${activity.replace(/\s+/g, '_')}">${activity}</label>
+                `;
+                activityGroup.appendChild(div);
+            });
+        }
+
+        function updateConditionalSections() {
+            const incidentType = document.getElementById('incidentType').value;
+            const eventType = document.getElementById('eventType').value;
+            const injurySeverity = document.getElementById('injurySeverity').value;
+            const medicalCarePathway = document.getElementById('medicalCarePathway').value;
+            const oshaRecordable = document.querySelector('input[name="oshaRecordable"]:checked');
+
+            // Show injury details if injury/illness/exposure
+            const injuryDetailsSection = document.getElementById('injuryDetailsSection');
+            injuryDetailsSection.style.display = ['injury', 'illness', 'exposure'].includes(incidentType) ? 'block' : 'none';
+
+            // Show exposure section if exposure event selected
+            const exposureSection = document.getElementById('exposureSection');
+            exposureSection.classList.toggle('active', eventType === 'biological' || eventType === 'chemical' || incidentType === 'exposure');
+
+            // Show psychological section if psychological event selected
+            const psychologicalSection = document.getElementById('psychologicalSection');
+            psychologicalSection.classList.toggle('active', eventType === 'psychological' || incidentType === 'psychological');
+
+            // Show FirstCall details if telehealth selected
+            const firstcallSection = document.getElementById('firstcallSection');
+            firstcallSection.classList.toggle('active', medicalCarePathway === 'telehealth' || injurySeverity === 'telehealth');
+
+            // Show OSHA classification if recordable selected
+            const recordableClassSection = document.getElementById('recordableClassSection');
+            recordableClassSection.classList.toggle('active', oshaRecordable && oshaRecordable.value === 'yes');
+        }
+
+        function resetForm() {
+            document.getElementById('injuryForm').reset();
+            document.getElementById('successMsg').style.display = 'none';
+            document.getElementById('errorMsg').style.display = 'none';
+            document.querySelectorAll('.conditional-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            updateRoleOptions();
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const requiredFields = document.querySelectorAll('[required]');
+            let allValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    allValid = false;
+                }
+            });
+
+            if (!allValid) {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('successMsg').style.display = 'none';
+                return;
+            }
+
+            // Collect form data
+            const formData = new FormData(document.getElementById('injuryForm'));
+            const data = Object.fromEntries(formData);
+
+            // Log to console (in production, would send to server)
+            console.log('Form submitted:', data);
+
+            // Show success message
+            document.getElementById('successMsg').style.display = 'block';
+            document.getElementById('errorMsg').style.display = 'none';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Optionally reset after delay
+            setTimeout(() => {
+                // In production, could reset here or redirect
+                // resetForm();
+            }, 3000);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateRoleOptions();
+        });
+    </script>
+</body>
+</html>
